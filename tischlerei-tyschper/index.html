@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tischlerei Garbsen – Frank Tyschper – Moderner Design-Entwurf</title>
+  <style>
+    :root {
+      --bg: #f9f7f3; --surface: #ffffff; --ink: #211d18; --muted: #615950;
+      --accent: #925e2a; --accent-dark: #72471d; --accent-soft: #f5ece1;
+      --border: #e7e0d6; --radius: 16px; --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .preview-banner { background: #111827; color: #f3f4f6; font-size: 13px; text-align: center; padding: 10px 16px; border-bottom: 2px solid var(--accent); }
+    .preview-banner strong { color: #ffffff; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+    .brand { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 500; color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; transition: background 0.18s ease, transform 0.18s ease; }
+    .nav-cta:hover { background: var(--accent-dark); color: #ffffff; transform: translateY(-1px); }
+    .hero { background: linear-gradient(135deg, #211c17 0%, #3a3026 100%); color: #ffffff; padding: 72px 0 64px; }
+    .hero-tag { display: inline-block; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; letter-spacing: -0.03em; max-width: 780px; margin-bottom: 18px; font-weight: 800; }
+    .hero p { font-size: clamp(16px, 2.2vw, 19px); color: rgba(255, 255, 255, 0.86); max-width: 660px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: all 0.18s ease; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-badge { font-size: 13px; color: rgba(255, 255, 255, 0.92); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); padding: 7px 12px; border-radius: 8px; }
+    section { padding: 68px 0; }
+    .section-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .section-title { font-size: clamp(24px, 3.5vw, 34px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 12px; font-weight: 800; }
+    .section-lead { color: var(--muted); max-width: 640px; margin-bottom: 34px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .service-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .about-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 36px; align-items: center; }
+    .about-text p { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
+    .highlights { display: grid; gap: 14px; }
+    .highlight-item { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .highlight-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .highlight-value { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .contact-list { display: grid; gap: 16px; margin: 20px 0 26px; }
+    .contact-item { display: flex; flex-direction: column; gap: 2px; }
+    .contact-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .contact-val { font-size: 17px; font-weight: 600; color: var(--ink); }
+    .contact-val a { color: var(--accent); }
+    .contact-val a:hover { text-decoration: underline; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-outline { border: 1px solid var(--border); background: var(--bg); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hours-list { display: grid; gap: 10px; margin-top: 16px; }
+    .hours-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .hours-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hours-row dt { font-weight: 600; color: var(--ink); }
+    .hours-row dd { color: var(--muted); text-align: right; }
+    footer { background: #111827; color: #d1d5db; padding: 36px 0; font-size: 14px; }
+    .footer-inner { display: flex; flex-direction: column; gap: 10px; }
+    .footer-notice { color: #f9fafb; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.08); border-radius: 10px; border-left: 3px solid var(--accent); }
+    .footer-meta { color: #9ca3af; font-size: 13px; }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-grid, .contact-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { nav { display: none; } .grid-3 { grid-template-columns: 1fr; } .hero { padding: 48px 0 44px; } section { padding: 48px 0; } .btn { width: 100%; } .nav-cta { padding: 9px 13px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">
+    <strong>Unverbindlicher Design-Entwurf</strong> · Erstellt als kostenlose Vorschau für Tischlerei Garbsen – Frank Tyschper · Kein offizieller Webauftritt
+  </div>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-name">Tischlerei Tyschper</span>
+        <span class="brand-sub">Bau- &amp; Möbeltischlerei · Garbsen</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="nav-cta" href="tel:+4951316560">📞 05131 65 60</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-tag">Garbsen &amp; Hannover · Holzarbeiten aller Art</span>
+        <h1>Ihre Bau- und Möbeltischlerei in Garbsen – Wohnträume aus Holz.</h1>
+        <p>Eingespieltes, qualifiziertes Team für individuelle Holzarbeiten, Möbel- und Bautischlerei in Garbsen, Hannover und Umgebung.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+4951316560">📞 Jetzt anrufen: 05131 65 60</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Tischlerei%20Tyschper%20Berenbosteler%20Stra%C3%9Fe%2018%2030827%20Garbsen" target="_blank" rel="noopener noreferrer">📍 Route in Google Maps</a>
+        </div>
+        <div class="hero-badges">
+          <span class="hero-badge">✓ Bau- &amp; Möbeltischlerei</span><span class="hero-badge">✓ Holzarbeiten aller Art</span><span class="hero-badge">✓ Eingespieltes Fachteam</span><span class="hero-badge">✓ Garbsen &amp; Hannover</span>
+        </div>
+      </div>
+    </section>
+    <section id="leistungen">
+      <div class="container">
+        <div class="section-eyebrow">Leistungen</div>
+        <h2 class="section-title">Was wir für Sie tun</h2>
+        <p class="section-lead">Übersichtlich, direkt und auf allen Geräten perfekt lesbar – unsere Leistungen im Überblick.</p>
+        <div class="grid-3">
+          
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">🪑</div>
+            <h3>Möbeltischlerei</h3>
+            <p>Individuelle Möbel und Innenausbau mit hohem Anspruch an Gestaltung und Verarbeitung.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">🚪</div>
+            <h3>Bautischlerei</h3>
+            <p>Fachgerechte Bau- und Holzarbeiten für Neubau, Umbau und Modernisierung.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">🪵</div>
+            <h3>Holzarbeiten aller Art</h3>
+            <p>Vielseitige handwerkliche Lösungen für private wie gewerbliche Kunden.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">🤝</div>
+            <h3>Starker Kundenservice</h3>
+            <p>Persönliche Beratung und verlässliche Betreuung stehen bei uns im Mittelpunkt.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">👷</div>
+            <h3>Qualifiziertes Team</h3>
+            <p>Langjährige Erfahrung und saubere Umsetzung in Garbsen und Hannover.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">📍</div>
+            <h3>Berenbosteler Straße 18</h3>
+            <p>Gut erreichbar in 30827 Garbsen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="ueber-uns" class="about-section">
+      <div class="container about-grid">
+        <div class="about-text">
+          <div class="section-eyebrow">Über uns</div>
+          <h2 class="section-title">Kundenservice und Gestaltung mit hohem Anspruch</h2>
+          <p>In unserer seit vielen Jahren bestehenden Bau- und Möbeltischlerei in Garbsen treffen Sie auf ein eingespieltes und qualifiziertes Team rund um Inhaber Frank Tyschper.</p><p>Wir setzen Holzarbeiten aller Art mit Sorgfalt und handwerklichem Anspruch für Kunden in Garbsen, Hannover und Umgebung um.</p>
+        </div>
+        <div class="highlights">
+          
+          <div class="highlight-item">
+            <div class="highlight-label">Inhaber</div>
+            <div class="highlight-value">Frank Tyschper</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-label">Standort</div>
+            <div class="highlight-value">Berenbosteler Str. 18, Garbsen</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-label">Telefon</div>
+            <div class="highlight-value">05131 65 60</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="kontakt">
+      <div class="container">
+        <div class="section-eyebrow">Kontakt &amp; Anfahrt</div>
+        <h2 class="section-title">Wir sind für Sie da</h2>
+        <p class="section-lead">Rufen Sie uns direkt an, schreiben Sie uns eine E-Mail oder planen Sie Ihre Anfahrt mit einem Klick.</p>
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Tischlerei Garbsen – Frank Tyschper</h3>
+            <div class="contact-list">
+              <div class="contact-item"><span class="contact-label">Adresse</span><span class="contact-val">Berenbosteler Straße 18, 30827 Garbsen</span></div>
+              <div class="contact-item"><span class="contact-label">Telefon</span><span class="contact-val"><a href="tel:+4951316560">05131 65 60</a></span></div>
+              
+              <div class="contact-item"><span class="contact-label">Telefax</span><span class="contact-val">05131 96 720</span></div>
+              <div class="contact-item"><span class="contact-label">E-Mail</span><span class="contact-val"><a href="mailto:tyschper@t-online.de">tyschper@t-online.de</a></span></div>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="tel:+4951316560">📞 Anrufen</a>
+              <a class="btn btn-outline" href="mailto:tyschper@t-online.de">✉️ E-Mail schreiben</a>
+              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Tischlerei%20Tyschper%20Berenbosteler%20Stra%C3%9Fe%2018%2030827%20Garbsen" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-notice">Unverbindlicher Design-Entwurf · Erstellt als kostenlose Vorschau für Tischlerei Garbsen – Frank Tyschper · Kein offizieller Webauftritt</div>
+      <div class="footer-meta">Tischlerei Garbsen · Inhaber: Frank Tyschper · Berenbosteler Str. 18, 30827 Garbsen</div>
+      <div class="footer-meta">Alle Angaben basieren ausschließlich auf den öffentlich einsehbaren Informationen der bestehenden Website (https://www.tischlerei-garbsen.de/).</div>
+    </div>
+  </footer>
+</body>
+</html>
